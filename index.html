@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Inovando Juntos</title>
+
+<style>
+:root{
+  --bg:#000;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+  background:var(--bg);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  overflow:hidden;
+  color:var(--text);
+}
+
+/* Layout principal */
+.wrapper{
+  height:100vh;
+  width:100vw;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* Logo superior */
+.logo{
+  width:100%;
+  text-align:center;
+  padding-top:20px;
+  z-index:10;
+}
+
+.logo img{
+  width:160px;
+  max-width:60vw;
+  object-fit:contain;
+}
+
+/* Contenedor del video */
+.hero{
+  flex:1;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.hero video{
+  width:100%;
+  height:100%;
+  object-fit:contain; /* mantiene proporción */
+  background:#000;
+}
+
+/* Overlay inicial */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+  transition:opacity .4s ease;
+}
+
+.overlay.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+.overlay span{
+  font-size:14px;
+  letter-spacing:1px;
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <img src="images/logo.png" alt="Inovando Juntos">
+  </div>
+
+  <!-- VIDEO HERO -->
+  <div class="hero" id="heroArea">
+
+    <video id="boxVideo" autoplay muted loop playsinline>
+      <source src="video/caja.mp4" type="video/mp4">
+    </video>
+
+    <!-- Overlay para activar audio -->
+    <div class="overlay" id="overlay">
+      <span>Toca la pantalla para comenzar</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- AUDIO OCULTO -->
+<audio id="welcomeAudio" preload="auto">
+  <source src="audio/bienvenida.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const overlay = document.getElementById("overlay");
+const audio = document.getElementById("welcomeAudio");
+
+let started = false;
+
+function startExperience(){
+  if(started) return;
+  started = true;
+
+  audio.play().catch(err=>{
+    console.log("Autoplay bloqueado:", err);
+  });
+
+  overlay.classList.add("hidden");
+}
+
+document.addEventListener("click", startExperience);
+document.addEventListener("touchstart", startExperience);
+</script>
+
+</body>
+</html>
